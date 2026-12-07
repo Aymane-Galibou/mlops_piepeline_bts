@@ -2,13 +2,19 @@ import pandas as pd
 from pandas.tseries.holiday import USFederalHolidayCalendar
 import numpy as np
 
+__all__ = ["build_features"]
+
 # features derived
-def build_features(self, df):
+def build_features(
+    df,                 
+    aircraft_df=None,    # optional table of plane attributes (age, seats, engine type) joined on tail_num
+    cutoff_hours=2,      # prediction time: how many hours before scheduled departure the forecast is made
+):
         df = df.copy()
         df.columns = [c.lower() for c in df.columns]
         df["full_date"] = pd.to_datetime(df["full_date"])
         df["scheduled_dep_ts"] = pd.to_datetime(df["scheduled_dep_ts"])
-        df["prediction_cutoff_ts"] = df["scheduled_dep_ts"] - pd.Timedelta(hours=self.cutoff_hours)
+        df["prediction_cutoff_ts"] = df["scheduled_dep_ts"] - pd.Timedelta(hours=cutoff_hours)
 
         #past 24h airport delay rate and flight volume before the cutoff time (no leakage)
         def airport_24h_stats(data, airport_col, prefix):
@@ -65,7 +71,7 @@ def build_features(self, df):
 
         df = df.merge(hol_df[["full_date", "is_holiday", "days_to_nearest_holiday"]], on="full_date", how="left")
 
-        if self.aircraft_df is not None:
-            df = df.merge(self.aircraft_df, on="plane_id", how="left")
+        if aircraft_df is not None:
+            df = df.merge(aircraft_df, on="plane_id", how="left")
 
         return df.drop(columns=["prediction_cutoff_ts"])

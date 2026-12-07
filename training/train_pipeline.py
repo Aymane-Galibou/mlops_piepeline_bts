@@ -9,7 +9,7 @@ import snowflake.connector
 from dotenv import load_dotenv
 from sklearn.metrics import (average_precision_score, f1_score,
                              precision_score, recall_score, roc_auc_score)
-from features import build_features  
+from flight_features.flight_features import build_features
 
 TARGET = "is_delayed_15"
 CAT_COLS = ["origin_airport_id", "dest_airport_id", "airline_id",

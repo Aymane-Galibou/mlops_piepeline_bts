@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delay-prediction"
+version = "0.1.0"
+dependencies = [
+    "ipython",
+    "joblib",
+    "lightgbm",
+    "matplotlib",
+    "mlflow>=3.18.0",
+    "numpy",
+    "pandas",
+    "pyarrow>=26.0.1",
+    "python-dotenv",
+    "scikit-learn",
+    "snowflake-connector-python[pandas]",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
