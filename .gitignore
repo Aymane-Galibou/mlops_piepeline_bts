@@ -4,7 +4,8 @@ pycache/
 *.py[cod]
 .egg-info/
 build/
-src/pipeline/data/
 .env
 
 
+src/pipeline/data/chunks_4y
+!src/pipeline/data/chunks_4y/*.dvc
