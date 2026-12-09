@@ -1,6 +1,6 @@
 outs:
-- md5: a380d202f8ba5d0d16a6a67eecfad742.dir
-  size: 292192715
-  nfiles: 19
+- md5: f282be5ce7e3c0b6d1650969b28349e8.dir
+  size: 279920412
+  nfiles: 18
   hash: md5
   path: chunks_4y
