@@ -1,0 +1,6 @@
+outs:
+- md5: 7e490a42de61650f6d138b30062b5f03.dir
+  size: 149304438
+  nfiles: 13
+  hash: md5
+  path: chunks_4y
