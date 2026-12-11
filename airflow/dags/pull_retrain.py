@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
-
 from airflow.sdk import dag
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.timetables.interval import CronDataIntervalTimetable
 
 default_args = {
     "owner": "limam04",
@@ -11,13 +11,26 @@ default_args = {
 
 @dag(
     dag_id="load_commit_retrain",
-    schedule="@Monthly",
-    start_date_time=datetime(2026,1,1),
-    catchup=True,
+    schedule="@monthly",
+    schedule=CronDataIntervalTimetable("0 0 1 * *", timezone="UTC"),
+    start_date=datetime(2026, 1, 1),
+    catchup=False,
     default_args=default_args,
-    tags=["dvc", "mlflow"]
+    tags=["dvc", "mlflow"],
 )
 def pipeline():
+    pull_from_dvc = BashOperator(
+        task_id="pull_existing_data",
+        bash_command=(
+            "cd /opt/airflow/project && "
+            "if [ -f src/pipeline/data/chunks_4y.dvc ]; then "
+            "  dvc pull src/pipeline/data/chunks_4y.dvc; "
+            "else "
+            "  mkdir -p src/pipeline/data/chunks_4y; "
+            "fi"
+        ),
+    )
+
     pull_latest_data = BashOperator(
         task_id="pull_latest_month",
         bash_command=(
@@ -33,12 +46,12 @@ def pipeline():
     )
 
     dvc_add_and_push = BashOperator(
-        task_id="track_data_change",
+        task_id="track_and_push_data",
         bash_command=(
-            "cd /opt/airflow/project && " \
-            "dvc add src/pipeline/data/chunks_4y && " \
+            "cd /opt/airflow/project && "
+            "dvc add src/pipeline/data/chunks_4y && "
             "dvc push"
-        )
+        ),
     )
 
     commit_changes = BashOperator(
@@ -56,6 +69,7 @@ def pipeline():
     retrain_model = BashOperator(
         task_id="retrain_model",
         bash_command=(
+            "PYTHONPATH=/opt/airflow/project/src " \
             "cd /opt/airflow/project/src/pipeline && " \
             "python3 model.py " \
             "--chunks-dir data/chunks_4y "
@@ -69,7 +83,15 @@ def pipeline():
         )
     )
 
-    pull_latest_data >> dvc_add_and_push >> commit_changes >> retrain_model
+    cleanup_local_data = BashOperator(
+        task_id="cleanup_local_data",
+        bash_command=(
+            "cd /opt/airflow/project && "
+            "rm -rf src/pipeline/data/chunks_4y .dvc/cache"
+        ),
+    )
+
+    
+    pull_from_dvc >> pull_latest_data >> dvc_add_and_push >> commit_changes >> retrain_model >> cleanup_local_data
 
 pipeline()
-
