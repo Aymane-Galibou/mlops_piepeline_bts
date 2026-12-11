@@ -12,15 +12,17 @@ local_remote_path = "/opt/airflow/project/dvc_remote"
     tags=["dvc", "setup"],
 )
 def setup_dvc_remote():
+
     configure_remote = BashOperator(
         task_id="configure_local_remote",
         bash_command=(
             "cd /opt/airflow/project && "
+            "python3 -m venv .venv && "
+            "source .venv/bin/activate && "
+            "pip install dvc && "
             f"mkdir -p {local_remote_path} && "
-            f"dvc remote add -d -f --local local_dev {local_remote_path}"
+            f"dvc remote add -d -f local_dev {local_remote_path}"
         ),
     )
-
-    configure_remote
 
 setup_dvc_remote()
