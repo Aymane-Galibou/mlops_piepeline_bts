@@ -11,6 +11,6 @@ venv
 src/pipeline/data/chunks_4y
 !src/pipeline/data/chunks_4y/*.dvc
 dvc_remote/
-logs
-plugins
-config
+airflow/logs/
+airflow/plugins/
+airflow/config/
