@@ -1,0 +1,4 @@
+[core]
+    remote = local1
+['remote "local1"']
+    url = /home/lgmada/Desktop

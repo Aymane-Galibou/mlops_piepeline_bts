@@ -8,3 +8,5 @@ build/
 !src/pipeline/data/*.dvc
 !src/pipeline/data/.gitignore
 
+src/pipeline/data/chunks_4y
+!src/pipeline/data/chunks_4y/*.dvc
