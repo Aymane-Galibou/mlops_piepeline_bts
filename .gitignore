@@ -11,3 +11,4 @@ venv
 src/pipeline/data/chunks_4y
 !src/pipeline/data/chunks_4y/*.dvc
 setup_dvc_remote.py
+dvc_remote/
