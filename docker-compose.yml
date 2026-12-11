@@ -1,24 +1,22 @@
+include:
+  - path: airflow/docker-compose.yml
+    env_file: airflow/.env
+  - path: mlflow/docker-compose.yml
+
 services:
-
-  mlflow:
-    image: ghcr.io/mlflow/mlflow:v3.14.0
+  serving:
+    build:
+      context: ./src/serving 
     ports:
-      # Host port is overridable (session 1 may already hold 5000):
-      #   MLFLOW_PORT=5001 docker compose up -d mlflow
-      - "${MLFLOW_PORT:-5000}:5000"
-    # NOTE: unlike session 1, artifacts are *proxied* through the server
-    # (--artifacts-destination + --serve-artifacts). This lets a client running
-    # on the host (outside Docker) upload the logged model through the server,
-    # instead of trying to write to a local /artifacts path that only exists
-    # inside the container.
-    command: >
-      mlflow server
-        --backend-store-uri sqlite:///mlflow.db
-        --artifacts-destination /artifacts
-        --serve-artifacts
-        --host 0.0.0.0
-    volumes:
-      - mlflow-data:/artifacts
+      - "8000:8000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: unless-stopped
 
-volumes:
-  mlflow-data:
+networks:
+  default:
+    driver_opts:
+      com.docker.network.driver.mtu: 1400
