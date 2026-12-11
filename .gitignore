@@ -9,8 +9,8 @@ build/
 !src/pipeline/data/.gitignore
 venv
 src/pipeline/data/chunks_4y
-!src/pipeline/data/chunks_4y/*.dvc
 dvc_remote/
+!src/pipeline/data/chunks_4y/*.dvc
 airflow/logs/
 airflow/plugins/
 airflow/config/
