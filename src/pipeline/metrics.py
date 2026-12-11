@@ -6,11 +6,12 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    fbeta_score
 )
 
 import numpy as np
 
-def compute_metrics(prefix: str, y_true: np.ndarray, y_prob: np.ndarray, threshold: float) -> dict[str, float]:
+def compute_metrics(prefix: str, y_true: np.ndarray, y_prob: np.ndarray, threshold):
     y_pred = (y_prob >= threshold).astype(np.int8)
     return {
         f"{prefix}_roc_auc": float(roc_auc_score(y_true, y_prob)),
@@ -36,7 +37,7 @@ def get_metrics_set(y_val,val_prob,y_test,test_prob,best_thresh,best_iteration,b
 
     return metrics
 
-def find_best_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> tuple[float, float]:
+def find_best_threshold(y_true: np.ndarray, y_prob: np.ndarray):
     best_thresh = 0.5
     best_f1 = -1.0
     for thresh in np.linspace(0.15, 0.85, 71):

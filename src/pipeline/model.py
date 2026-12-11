@@ -68,10 +68,11 @@ def main():
         "feature_fraction": 0.8,
         "bagging_fraction": 0.8,
         "bagging_freq": 1,
-        "is_unbalance": True,
         "verbose": -1,
         "n_jobs": -1,
         "seed": 42,
+        # "is_unbalance": True
+        "scale_pos_weight" :1,
     }
     mlflow.set_tracking_uri(args.tracking_uri)
     mlflow.set_experiment(args.experiment_name)

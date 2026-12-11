@@ -4,7 +4,7 @@ pycache/
 *.py[cod]
 .egg-info/
 build/
-src/pipeline/data/
 .env
-
+!src/pipeline/data/*.dvc
+!src/pipeline/data/.gitignore
 
