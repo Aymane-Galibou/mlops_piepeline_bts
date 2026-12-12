@@ -101,8 +101,8 @@ def main(private_key_path):
 
 if __name__ == "__main__":
     dotenv_path = find_dotenv()
-    # load_dotenv(dotenv_path)
-    # private_key_path = repo_root / Path(os.getenv("PRIVATE_KEY_PATH"))
-    load_dotenv(Path.home() / "bts_dwh_with_dbt" / ".env")
-    private_key_path = Path.home() / "bts_dwh_with_dbt" / os.getenv("PRIVATE_KEY_PATH")
+    load_dotenv(dotenv_path)
+    repo_root = Path(dotenv_path).parent
+    private_key_path = repo_root / Path(os.getenv("PRIVATE_KEY_PATH"))
+
     main(private_key_path)

@@ -1,22 +1,8 @@
 include:
-  - path: airflow/docker-compose.yml
-    env_file: airflow/.env
-  - path: mlflow/docker-compose.yml
-
-services:
-  serving:
-    build:
-      context: ./src/serving 
-    ports:
-      - "8000:8000"
-    environment:
-      MLFLOW_TRACKING_URI: http://mlflow:5000
-    depends_on:
-      mlflow:
-        condition: service_healthy
-    restart: unless-stopped
+  - path: ./airflow/docker-compose.yml
+  - path: ./mlflow/docker-compose.yml
+  - path: ./src/serving/docker-compose.yml
 
 networks:
-  default:
-    driver_opts:
-      com.docker.network.driver.mtu: 1400
+  mlops_net:
+    driver: bridge

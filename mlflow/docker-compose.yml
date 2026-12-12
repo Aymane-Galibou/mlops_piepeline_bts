@@ -1,25 +1,28 @@
 services:
-
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.14.0
+    environment:
+      MLFLOW_SERVER_ALLOWED_HOSTS: "mlflow:*,localhost:*,127.0.0.1:*"
     ports:
       - "${MLFLOW_PORT:-5000}:5000"
     command: >
       mlflow server
-        --backend-store-uri sqlite:///mlflow.db
-        --artifacts-destination /artifacts
-        --serve-artifacts
-        --host 0.0.0.0
+      --backend-store-uri sqlite:///artifacts/mlflow.db
+      --default-artifact-root /artifacts
+      --artifacts-destination /artifacts
+      --serve-artifacts
+      --allowed-hosts "mlflow:*,localhost:*,127.0.0.1:*"
+      --host 0.0.0.0
+      --port 5000
     volumes:
       - mlflow-data:/artifacts
-
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
+    networks:
+      - mlops_net
     restart: unless-stopped
-    
+
 volumes:
-  mlflow-data:  
+  mlflow-data:
+
+networks:
+  mlops_net:
+    driver: bridge
