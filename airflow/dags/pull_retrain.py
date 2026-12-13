@@ -21,6 +21,8 @@ default_args = {
 )
 def pipeline():
 
+
+    # this task to pull existing data from the dvc remote (which is gdrive in our case)
     pull_from_dvc = BashOperator(
         task_id="pull_existing_data",
         bash_command=(
@@ -33,6 +35,7 @@ def pipeline():
         ),
     )
 
+    # this task to pull the entire latest month available on snowflake data warehouse
     pull_latest_data = BashOperator(
         task_id="pull_latest_month",
         bash_command=(

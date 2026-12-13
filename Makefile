@@ -2,7 +2,7 @@ IMAGE_NAME ?= serving_model
 DOCKERFILE ?= src/serving/Dockerfile
 PORT ?= 8000
 
-.PHONY: build run stop run_mlflow
+.PHONY: build run stop run_mlflow dev_build
 
 run_mlflow:
 	cd mlflow && docker compose up -d
@@ -10,7 +10,7 @@ run_mlflow:
 stop_mlflow:
 	cd mlflow && docker compose stop
 
-build:
+dev_build:
 	docker build -t $(IMAGE_NAME) -f $(DOCKERFILE) .
 
 run:
@@ -18,3 +18,10 @@ run:
 
 stop:
 	docker rm -f $(IMAGE_NAME) 2>/dev/null || true
+
+
+
+# all the previous command are for developement for production you only need one 
+
+build:
+	docker compose up --build -d
