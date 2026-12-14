@@ -26,6 +26,8 @@ x-airflow-common:
     - ../${AIRFLOW_PROJ_DIR:-.}/src:/opt/airflow/src
     - ../${AIRFLOW_PROJ_DIR:-.}/mlflow:/opt/airflow/mlflow
     - ../${AIRFLOW_PROJ_DIR:-.}:/opt/airflow/project
+    - ~/bts_dwh_with_dbt:/home/airflow/bts_dwh_with_dbt:ro
+    - ~/secrets:/home/limam04/secrets:ro
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on

@@ -1,4 +1,6 @@
 [core]
-    remote = local1
+    remote = local_dev
 ['remote "local1"']
     url = /home/lgmada/Desktop
+['remote "local_dev"']
+    url = /opt/airflow/project/dvc_remote
