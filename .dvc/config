@@ -2,5 +2,8 @@
     remote = local_dev
 ['remote "local1"']
     url = /home/lgmada/Desktop
+['remote "cloud_remote"']
+    url = gdrive://1hRTN3xOuItwF-rIQt0KA-IW6VD_D8XUm/dvcstore
 ['remote "local_dev"']
-    url = /opt/airflow/project/dvc_remote
+    url = gdrive://1hRTN3xOuItwF-rIQt0KA-IW6VD_D8XUm/dvcstore
+    gdrive_use_service_account = true

@@ -14,3 +14,6 @@ dvc_remote/
 airflow/logs/
 airflow/plugins/
 airflow/config/
+
+
+data.txt

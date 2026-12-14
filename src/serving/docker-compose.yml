@@ -1,0 +1,19 @@
+include:
+  - path: ../../mlflow/docker-compose.yml
+
+services:
+  serving:
+    build:
+      context: ../..
+      dockerfile: src/serving/Dockerfile
+    container_name: serving_container
+    ports:
+      - "8000:8000"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    networks:
+      - mlops_net
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: unless-stopped

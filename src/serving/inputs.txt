@@ -1,0 +1,48 @@
+{
+  "origin_airport_id": 10397,
+  "dest_airport_id": 11298,
+  "airline_id": 19805,
+  "dep_part_of_day": "morning",
+  "month": 5,
+  "quarter": 2,
+  "day_of_week": 2,
+  "is_weekend": 0,
+  "is_holiday": 0,
+  "days_to_nearest_holiday": 18,
+  "dep_hour": 9,
+  "distance": 731.0,
+  "crs_elapsed_time": 155.0,
+  "aircraft_daily_leg_num": 1,
+  "scheduled_turnaround_mins": 50.0,
+  "origin_hourly_scheduled_departures": 42,
+  "origin_airport_7d_delay_rate": 0.14,
+  "origin_airport_30d_delay_rate": 0.16,
+  "origin_airport_7d_avg_taxi_out": 15.2,
+  "airline_7d_delay_rate": 0.15,
+  "route_14d_delay_rate": 0.13
+}
+
+
+{
+  "origin_airport_id": 11292,
+  "dest_airport_id": 12892,
+  "airline_id": 19977,
+  "dep_part_of_day": "evening",
+  "month": 12,
+  "quarter": 4,
+  "day_of_week": 5,
+  "is_weekend": 1,
+  "is_holiday": 1,
+  "days_to_nearest_holiday": 1,
+  "dep_hour": 19,
+  "distance": 862.0,
+  "crs_elapsed_time": 165.0,
+  "aircraft_daily_leg_num": 4,
+  "scheduled_turnaround_mins": 35.0,
+  "origin_hourly_scheduled_departures": 68,
+  "origin_airport_7d_delay_rate": 0.34,
+  "origin_airport_30d_delay_rate": 0.28,
+  "origin_airport_7d_avg_taxi_out": 24.6,
+  "airline_7d_delay_rate": 0.31,
+  "route_14d_delay_rate": 0.36
+}

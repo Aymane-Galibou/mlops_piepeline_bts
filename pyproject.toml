@@ -6,17 +6,23 @@ build-backend = "setuptools.build_meta"
 name = "delay-prediction"
 version = "0.1.0"
 dependencies = [
-    "ipython",
-    "joblib",
-    "lightgbm",
-    "matplotlib",
+    "fastapi[standard]>=0.165.2",
     "mlflow>=3.18.0",
     "numpy",
     "pandas",
+    "python-dotenv>=1.2.4",
+]
+
+[project.optional-dependencies]
+training = [
     "pyarrow>=26.0.1",
     "python-dotenv",
     "scikit-learn",
     "snowflake-connector-python[pandas]",
+    "ipython",
+    "joblib",
+    "lightgbm",
+    "matplotlib"
 ]
 
 [tool.setuptools.packages.find]

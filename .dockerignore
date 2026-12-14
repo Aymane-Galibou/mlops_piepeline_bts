@@ -1,0 +1,7 @@
+src/pipeline/data
+
+src/pipeline/notebooks
+
+.venv
+
+secrets/

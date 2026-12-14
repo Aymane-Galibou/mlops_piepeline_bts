@@ -50,7 +50,17 @@ def main():
     X_test, y_test = collect_split(
         chunk_paths, test_start, test_end, categories_map, active_features, active_cats
     )
-
+    if X_val.empty:
+        raise ValueError(
+            f"Validation split is empty for [{val_start}, {test_start}). "
+            f"Check --val-start / --test-start against available dates in {args.chunks_dir}."
+        )
+    if X_test.empty:
+        raise ValueError(
+            f"Test split is empty for [{test_start}, {test_end}). "
+            f"Check --test-start / --test-end against available dates in {args.chunks_dir}."
+    )
+        
     val_set = lgb.Dataset(
         X_val,
         label=y_val,
@@ -75,6 +85,12 @@ def main():
         "scale_pos_weight" :1,
     }
     mlflow.set_tracking_uri(args.tracking_uri)
+    client = MlflowClient(tracking_uri=args.tracking_uri)
+    if client.get_experiment_by_name(args.experiment_name) is None:
+        client.create_experiment(
+            name=args.experiment_name,
+            artifact_location="mlflow-artifacts:/",
+        )
     mlflow.set_experiment(args.experiment_name)
     model = None
     total_train_rows = 0
