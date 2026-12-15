@@ -2,10 +2,6 @@ from datetime import datetime, timedelta
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.sdk import dag
 
-DVC_BIN = "/opt/airflow/project/.venv/bin/dvc"
-python_bin = "/opt/airflow/project/.venv/bin/python"
-
-
 default_args = {
     "owner": "limam04",
     "retries": 3,
@@ -32,7 +28,7 @@ def pipeline():
         bash_command=(
             "cd /opt/airflow/project && "
             "if [ -f src/pipeline/data/chunks_4y.dvc ]; then "
-            f"  {DVC_BIN} pull src/pipeline/data/chunks_4y.dvc; "
+            "  dvc pull src/pipeline/data/chunks_4y.dvc; "
             "else "
             "  mkdir -p src/pipeline/data/chunks_4y; "
             "fi"
@@ -122,7 +118,7 @@ def pipeline():
         ),
     )
 
-
     pull_from_dvc >> pull_latest_data >> dvc_add_and_push >> commit_changes >> retrain_model_test >> cleanup_local_data
+
 
 pipeline()

@@ -3,9 +3,7 @@ include:
 
 services:
   serving:
-    build:
-      context: ../..
-      dockerfile: src/serving/Dockerfile
+    image: ${DOCKERHUB_USERNAME:?set DOCKERHUB_USERNAME}/flight-delay-serving:latest
     container_name: serving_container
     ports:
       - "8000:8000"

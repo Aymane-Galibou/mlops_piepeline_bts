@@ -11,9 +11,11 @@ dependencies = [
     "numpy",
     "pandas",
     "python-dotenv>=1.2.4",
+    "lightgbm",
 ]
 
 [project.optional-dependencies]
+test = ["pytest", "httpx2", "pyarrow"]
 training = [
     "pyarrow>=26.0.1",
     "python-dotenv",

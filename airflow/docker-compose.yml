@@ -32,7 +32,6 @@ x-airflow-common: &airflow-common
     - ../secrets:/opt/airflow/project/secrets:ro
     - ../.dvc:/opt/airflow/project/.dvc
     - ../.git:/opt/airflow/project/.git
->>>>>>> 6c2b22988712f00e05e816fc85602e94890ca7a9
   user: "${AIRFLOW_UID:-50000}:0"
   networks:
     - mlops_net
