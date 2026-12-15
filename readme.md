@@ -6,35 +6,7 @@ An end-to-end, containerized MLOps system for predicting flight arrival delays (
 
 ## 1. System Architecture & Service Connectivity
 
-All components run inside Docker containers connected over a shared bridge network (`mlops_net`), allowing services to communicate reliably via container service names rather than host-bound ports.
-
-```text
-┌───────────────────┐        ┌───────────────────────────────────────────┐
-│     Snowflake     │───────▶│              Apache Airflow               │
-│  (Data Warehouse) │        │  - Data ingestion & monthly chunking      │
-└───────────────────┘        │  - DVC pull / push (Google Drive)         │
-                             │  - Automated model retraining             │
-                             └──────────┬───────────────────────┬────────┘
-                                        │                       │
-                           DVC Remote   │                       │ HTTP Tracking &
-                        (Google Drive)  ▼                       ▼ Proxied Artifacts
-                             ┌───────────────────┐   ┌───────────────────┐
-                             │   Google Drive    │   │   MLflow Server   │
-                             │ (dvcstore/ blobs) │   │ (mlflow:5000)     │
-                             └───────────────────┘   │ - SQLite Backend  │
-                                                     │ - /artifacts      │
-                                                     │ - @candidate alias│
-                                                     └─────────┬─────────┘
-                                                               │
-                                              Loads model via  │
-                                              models:/...@candidate
-                                                               ▼
-                                                     ┌───────────────────┐
-                                                     │   FastAPI App     │
-                                                     │ (serving:8000)    │
-                                                     │ - LightGBM Infer. │
-                                                     └───────────────────┘
-```
+![Pipleline Architecture](./media/image.png)
 
 ### How Services Connect
 * **Shared Network (`mlops_net`):** All Docker Compose stacks attach to the `mlops_net` bridge network.
