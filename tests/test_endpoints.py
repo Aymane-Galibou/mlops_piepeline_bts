@@ -1,4 +1,3 @@
-# shared fixtures: pytest loads this file automatically
 import importlib
 import sys
 from unittest.mock import MagicMock

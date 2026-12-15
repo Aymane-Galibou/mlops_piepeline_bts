@@ -14,6 +14,6 @@ dvc_remote/
 airflow/logs/
 airflow/plugins/
 airflow/config/
-
+.pytest_cache
 
 data.txt
